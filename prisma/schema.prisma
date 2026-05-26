@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Genero {
+  id    Int     @id @default(autoincrement())
+  nome  String
+  jogos Jogo[]
+}
+
+model Plataforma {
+  id    Int               @id @default(autoincrement())
+  nome  String
+  jogos JogoPlataforma[]
+}
+
+model Jogo {
+  id          Int               @id @default(autoincrement())
+  titulo      String
+  idGenero    Int
+  genero      Genero            @relation(fields: [idGenero], references: [id])
+  plataformas JogoPlataforma[]
+}
+
+model JogoPlataforma {
+  id          Int        @id @default(autoincrement())
+  idJogo      Int
+  idPlataforma Int
+  jogo        Jogo       @relation(fields: [idJogo], references: [id])
+  plataforma  Plataforma @relation(fields: [idPlataforma], references: [id])
+}
